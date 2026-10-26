@@ -4,6 +4,7 @@ import { useLang } from "@/i18n/LanguageContext";
 import { mkTri } from "@/i18n/triMaps";
 import { api } from "@/lib/api";
 import { toast } from "sonner";
+import SitorDiag from "@/components/SitorDiag"; // V141
 
 const FEAT_NAMES = { // V120: nomi chiari
   FEATURE_PHOTO_DIAG: ["Foto del pane (Sitor guarda)", "Brotfoto (Sitor schaut)", "Bread photo (Sitor looks)"],
@@ -38,6 +39,8 @@ export default function AdminCosts({ onBack }) {
     <div data-testid="admin-costs" className="max-w-3xl mx-auto space-y-5">
       <button data-testid="costs-back" onClick={onBack} className="inline-flex items-center gap-1 text-sm text-muted-foreground font-bold"><ChevronLeft className="w-4 h-4" />{tri("Indietro", "Zurück", "Back")}</button>
       <h1 className="font-display text-3xl font-black">{tri("Costi & Risparmio", "Kosten & Sparen", "Costs & Savings")}</h1>
+
+      <SitorDiag tri={tri} />
 
       {alerts.length > 0 && (
         <div className="rounded-xl bg-mattone/15 border border-mattone/40 p-3 flex items-start gap-2 text-sm">

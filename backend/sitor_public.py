@@ -15,6 +15,7 @@ from pydantic import BaseModel as _BM
 from typing import Optional as _Opt, List as _List
 
 from course_builder import build_course as _build_course, proc_hash as _proc_hash
+import v141_sitor_diag as _v141  # V141
 
 # Modelli: chat/foto/corsi AI pubblici usano un modello economico (Sonnet), NON Opus.
 # "Veloce" (Cosa faccio, livelli risparmio) usa Haiku. Cambiabili da variabili d'ambiente.
@@ -477,21 +478,25 @@ async def sitor_chat(body: PublicChatReq, request: Request):
             await _bump_usage("chat_cache_hits")
             return {"ok": True, "reply": hit["reply"], "cached": True}
     reply = ""
-    for _mdl in ([model, SITOR_PUBLIC_MODEL] if model != SITOR_PUBLIC_MODEL else [model]):  # V113: se il modello grande non risponde, riprova col normale
+    for _mdl in _v141.modelli(model, SITOR_PUBLIC_MODEL):  # V113+V141: se un modello non risponde, prova i successivi
+        _prov141, _mod141 = _v141.provider_modello(_mdl)
         try:
             reply = ""
             chat = LlmChat(api_key=EMERGENT_LLM_KEY, session_id=f"sitorchat-{dev}",
-                           system_message=sysmsg).with_model("anthropic", _mdl).with_params(max_tokens=max_tok)
+                           system_message=sysmsg).with_model(_prov141, _mod141).with_params(max_tokens=max_tok)
             async for ev in chat.stream_message(UserMessage(text=prompt)):
                 if isinstance(ev, TextDelta):
                     reply += ev.content or ""
             reply = (reply or "").strip()
             if reply:
+                await _v141.segna_ok(db, "chat", _mdl)  # V141
                 break
         except Exception as e:
             logging.getLogger(__name__).warning("sitor chat fail (%s): %s", _mdl, str(e)[:120])
+            await _v141.segna_errore(db, "chat", _mdl, e)  # V141
             reply = ""
     if not reply:
+        await _v141.restituisci(db, dev)  # V141: il messaggio non riuscito non conta nel limite
         fb = {"it": "Scusa, ho avuto un intoppo. Riprova tra poco.",
               "de": "Entschuldige, kleiner Fehler. Versuch es gleich nochmal.",
               "en": "Sorry, small glitch. Please try again shortly."}
@@ -562,6 +567,7 @@ async def sitor_photo(body: PhotoReq, request: Request):
             parsed = _json.loads(m.group(0)) if m else {}
     except Exception as e:
         logging.getLogger(__name__).warning("photo diag fail: %s", str(e)[:120])
+        await _v141.segna_errore(db, "foto", SITOR_PUBLIC_MODEL, e)  # V141
         fb = {"it": "Scusa, non riesco ad analizzare la foto ora. Riprova tra poco.",
               "de": "Entschuldige, ich kann das Foto gerade nicht analysieren. Versuch es gleich nochmal.",
               "en": "Sorry, I can't analyse the photo right now. Try again shortly."}
@@ -937,7 +943,11 @@ async def sitor_plan(body: PlanReq, request: Request):
         parsed = __j.loads(m.group(0)) if m else {}
     except Exception as e:
         logging.getLogger(__name__).warning("plan fail: %s", str(e)[:120])
-        return {"ok": False, "recipes": []}
+        await _v141.segna_errore(db, "piano", SITOR_FAST or SITOR_BRAIN, e)  # V141
+        _fb141 = {"it": "Sitor adesso non risponde. Il piano qui sopra funziona lo stesso, senza IA.",
+                  "de": "Sitor antwortet gerade nicht. Der Plan oben funktioniert trotzdem, ohne KI.",
+                  "en": "Sitor isn't answering right now. The plan above still works, without AI."}
+        return {"ok": False, "recipes": [], "reply": _fb141.get(lang2, _fb141["it"])}
     await _bump_usage("plan_calls")
     out = []
     for p in (parsed.get("picks") or [])[:3]:
@@ -1025,3 +1035,26 @@ async def done_ping(body: DonePing, request: Request):
     doc = await db.done_counters.find_one({"recipe_id": rid, "month": month}, {"_id": 0, "count": 1})
     n = int((doc or {}).get("count") or 0)
     return {"ok": True, "count": n if n >= 20 else 0, "threshold": 20}
+
+# ---------------------------------------------------------------------------
+# V141 — «Sitor risponde?»: stato e prova dell'IA, solo admin (pagina Costi)
+# ---------------------------------------------------------------------------
+@api_router.get("/admin/sitor-diag")
+async def v141_sitor_diag(admin: dict = Depends(require_admin)):
+    return await _v141.stato(db)
+
+
+@api_router.post("/admin/sitor-diag/prova")
+async def v141_sitor_diag_prova(admin: dict = Depends(require_admin)):
+    slevel = await _savings_level()
+    _u, _g, _t, base = _chat_limits(slevel)
+    elenco = _v141.modelli(base, SITOR_PUBLIC_MODEL, SITOR_FAST)
+    modelli = await _v141.prova(LlmChat, UserMessage, TextDelta, EMERGENT_LLM_KEY, elenco)
+    for m in modelli:
+        if m.get("ok"):
+            await _v141.segna_ok(db, "prova", m["modello"])
+            break
+    else:
+        if modelli:
+            await _v141.segna_errore(db, "prova", modelli[0]["modello"], modelli[0].get("errore") or "")
+    return {"modelli": modelli, "livello_risparmio": slevel, "stato": await _v141.stato(db)}
