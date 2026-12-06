@@ -3,7 +3,11 @@
   "name": "MikiLab — Il Manuale di Sitor",
   "description": "Il Manuale di Sitor: ricette di pane, pizza e dolci spiegate passo-passo per farle a casa, con la guida di Sitor. In IT/DE/EN.",
   "lang": "it",
-  "categories": ["food", "education", "lifestyle"],
+  "categories": [
+    "food",
+    "education",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "favicon-32.png?v=116",
@@ -11,25 +15,25 @@
       "type": "image/png"
     },
     {
-      "src": "icon-192.png?v=116",
+      "src": "app-polpo-192.png?v=145",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png?v=116",
+      "src": "app-polpo-512.png?v=145",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-192.png?v=116",
+      "src": "app-polpo-maskable-192.png?v=145",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "maskable"
     },
     {
-      "src": "icon-maskable-512.png?v=116",
+      "src": "app-polpo-maskable-512.png?v=145",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "maskable"
@@ -38,6 +42,6 @@
   "start_url": ".",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#1F2124",
-  "background_color": "#F6F1E7"
+  "theme_color": "#17130F",
+  "background_color": "#17130F"
 }

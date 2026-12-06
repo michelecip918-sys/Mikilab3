@@ -109,6 +109,12 @@ export default function AccademiaHero({ onNav, recipes }) {
         </button>
       </div>
 
+      <button data-testid="hero-attrezzatura" onClick={() => onNav("attrezzatura")} className="w-full text-left rounded-2xl border-2 border-primary/40 bg-primary/[0.07] hover:border-primary p-3.5 flex items-center gap-3">{/* V145 */}
+        <span className="w-10 h-10 rounded-xl mk-brace-bg text-[#140d09] flex items-center justify-center shrink-0 font-black">⚙</span>
+        <span className="min-w-0 flex-1"><span className="block font-black text-[15px] leading-tight">{tri("La tua attrezzatura: Sitor si adatta", "Deine Ausstattung: Sitor passt sich an", "Your equipment: Sitor adapts")}</span><span className="block text-[12.5px] text-muted-foreground leading-snug mt-0.5">{tri("Mani o spirale, forno di casa o a platea: ogni ricetta cambia per te", "Hände oder Spiralkneter, Backofen oder Etagenofen: jedes Rezept passt sich an", "Hands or spiral mixer, home or deck oven: every recipe changes for you")}</span></span>
+        <ArrowRight className="w-4 h-4 text-primary shrink-0" />
+      </button>
+
       <div className="grid grid-cols-2 gap-2">{/* V143: il cuore di MikiLab */}
         <button data-testid="hero-lievito" onClick={() => onNav("lievitomichele")} className="mk-card-brace text-left rounded-2xl p-3.5">
           <span className="block text-[10.5px] font-black uppercase tracking-wider text-[#b3410c] dark:text-[#ffb070]">{tri("Il numero 10 di MikiLab", "Die Nummer 10 von MikiLab", "MikiLab's number 10")}</span>

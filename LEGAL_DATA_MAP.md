@@ -314,3 +314,9 @@ newsletter è presente o raggiungibile. Non esiste alcun flusso che raccolga ema
 - **«Passa MikiLab a un amico»**: usa la condivisione del telefono (Web Share) o copia il link negli appunti; MikiLab non vede a chi lo mandi.
 - **Server**: la lista pubblica delle ricette viene tenuta in memoria per 5 minuti (uguale per tutti, senza dati personali); chi ha una sessione (admin) la riceve sempre fresca.
 - **EN (summary):** visual restyle, avatar image, device voice, device share sheet; the server caches the public recipe list for 5 minutes. No new personal data is collected.
+
+## 51. V145 — La tua attrezzatura
+
+- **La tua attrezzatura** (`/attrezzatura`) e il riquadro «Con la tua attrezzatura» nelle ricette: gli attrezzi scelti restano nel browser (`localStorage.mikilab_my_tools`, la stessa chiave di prima); i consigli si calcolano nel browser.
+- **Sitor**: quando scrivi in chat, l'elenco dei tuoi attrezzi (solo i nomi, es. «Planetaria; Forno ventilato») viene mandato insieme alla domanda, come già succedeva per «La mia cucina». Nessun altro dato.
+- **EN (summary):** equipment choices stay in localStorage; only the list of equipment names is sent with a chat question so Sitor can adapt.

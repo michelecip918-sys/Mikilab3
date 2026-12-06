@@ -120,6 +120,7 @@ const PAGINE_LAZY = {
   Giornale: () => import("@/components/Giornale"), // V142
   LievitoMichele: () => import("@/components/LievitoMichele"), // V143
   PanettoneMichele: () => import("@/components/PanettoneMichele"), // V143
+  Attrezzatura: () => import("@/components/Attrezzatura"), // V145
 };
 function pagina(nome) {
   return lazy(() => PAGINE_LAZY[nome]().catch((err) => {
@@ -192,6 +193,7 @@ const ProvaSettimana = pagina("ProvaSettimana"); // V142
 const Giornale = pagina("Giornale"); // V142
 const LievitoMichele = pagina("LievitoMichele"); // V143
 const PanettoneMichele = pagina("PanettoneMichele"); // V143
+const Attrezzatura = pagina("Attrezzatura"); // V145
 function PaginaInArrivo() {
   return <div data-testid="pagina-in-arrivo" aria-busy="true" className="py-16 flex justify-center"><span className="w-7 h-7 rounded-full border-2 border-primary/30 border-t-primary animate-spin" /></div>;
 }
@@ -208,6 +210,7 @@ function initialRoute() {
   if (p === "/giornale" || p.startsWith("/giornale/")) return "giornale"; // V142
   if (p.startsWith("/lievito-di-michele")) return "lievitomichele"; // V143
   if (p.startsWith("/panettone-di-michele")) return "panettonemichele"; // V143
+  if (p === "/attrezzatura" || p.startsWith("/attrezzatura/")) return "attrezzatura"; // V145
   if (p === "/tiktok" || p.startsWith("/tiktok/") || /^\/\d{1,4}\/?$/.test(p)) return "tiktok"; // V132: la pagina TikTok (anche un numero che non esiste)
   if (p.startsWith("/volantino")) return "volantino";
   if (p === "/calcolatrice" || p.startsWith("/calcolatrice/")) return "calcolatrice"; // V127
@@ -465,6 +468,7 @@ export default function App() {
               {route === "giornale" && <Giornale onBack={() => setRoute("home")} />} {/* V142 */}
               {route === "lievitomichele" && <LievitoMichele onBack={() => setRoute("home")} onNav={navFromHome} />} {/* V143 */}
               {route === "panettonemichele" && <PanettoneMichele onBack={() => setRoute("home")} />} {/* V143 */}
+              {route === "attrezzatura" && <Attrezzatura onBack={() => setRoute("home")} />} {/* V145 */}
               {route === "miglioratore" && <MiglioratorePage onBack={() => setRoute("home")} onOpenRecipe={(id) => { setRoute("recipes"); setTimeout(() => window.dispatchEvent(new CustomEvent("mikilab-open-recipe", { detail: { id } })), 150); }} />}
               {route === "admin-costs" && isAdmin && <AdminCosts onBack={() => setRoute("home")} />}
               {route === "admin-2b" && isAdmin && <Admin2B onBack={() => setRoute("home")} />}

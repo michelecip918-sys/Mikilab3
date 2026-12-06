@@ -1,3 +1,4 @@
+import { attrezziPerSitor } from "@/lib/attrezzatura"; // V145
 // Stato "La mia cucina" — TUTTO nel dispositivo, niente sul server.
 const OVEN_KEY = "mikilab_oven_adj";       // aggiustamento °C cumulativo (±20)
 const KTEMP_KEY = "mikilab_kitchen_temp";  // temperatura abituale cucina °C
@@ -65,7 +66,8 @@ export function chatMemorySummary() {
 
 // Oggetto tools completo da inviare a /sitor/chat (attrezzi + forno + cucina + memoria).
 export function chatTools() {
-  const t = { ...getTools() };
+  const t = {}; // V145: gli attrezzi arrivano a Sitor per nome (non più come codici)
+  try { const att = attrezziPerSitor("it"); if (att) t.attrezzatura = att; } catch { /* */ }
   const oa = getOvenAdj(); if (oa) t.forno = `${oa > 0 ? "+" : ""}${oa}°C rispetto alla ricetta`;
   const kt = getKitchenTemp(); if (kt) t.cucina = `${kt}°C`;
   const mem = chatMemorySummary(); if (mem) t.memoria = mem;

@@ -426,7 +426,8 @@ async def sitor_chat(body: PublicChatReq, request: Request):
     if has_profile:
         parts = [f"{k}: {v}" for k, v in body.tools.items() if v]
         if parts:
-            tools_line = "ATTREZZI/FORNO DELL'UTENTE: " + "; ".join(parts)[:400]
+            # V145: Sitor adatta SEMPRE la risposta all'attrezzatura di chi scrive
+            tools_line = ("ATTREZZATURA DELL'UTENTE (adatta SEMPRE tempi, velocità d'impasto, temperatura dell'acqua, forno, vapore e lievitazione a questi attrezzi; se gli manca qualcosa che servirebbe, proponi l'alternativa con quello che ha; non consigliare acquisti se non te lo chiede): " + "; ".join(parts)[:700])
 
     level = (body.level or "casa").strip().lower()
     # V105 prompt — Sitor maestro
