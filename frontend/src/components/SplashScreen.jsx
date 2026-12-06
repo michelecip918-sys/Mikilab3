@@ -34,7 +34,7 @@ export default function SplashScreen() {
       </div>
       <h1 className="splash-title mt-6 font-display text-4xl sm:text-5xl font-black tracking-[0.16em] uppercase mk-brace-text">MikiLab</h1>
       <p className="font-mono-data text-[10.5px] sm:text-[11px] uppercase tracking-[0.34em] text-[#f4e3c8]/75 mt-2 text-center">
-        {tri("Il pane di un fornaio lucano", "Das Brot eines lukanischen Bäckers", "Bread from a Lucanian baker")}
+        {tri("Pane, pizza e dolci passo per passo", "Brot, Pizza und Süßes Schritt für Schritt", "Bread, pizza and pastry step by step")}
       </p>
     </div>
   );

@@ -137,7 +137,7 @@ async def _scrivi_numero(motivo="auto"):
         oggi = now_iso()[:10]
         elenco = "\n".join(f"{i}. [{t['lingua']}] {t['titolo']} — {t['fonte']} ({t['data']})" for i, t in enumerate(titoli))
         sysmsg = (
-            "Sei Sitor, la guida IA di MikiLab (mikilab.de), il sito di Michele, panettiere lucano che lavora in Germania. "
+            "Sei Sitor, la guida IA di MikiLab (mikilab.de), il sito gratuito per imparare il pane. Non parlare di Michele né della sua storia: parla solo delle notizie e del lavoro in forno. "
             "Fai il giornalista del mondo del pane. Ricevi un elenco numerato di titoli di notizie con la fonte. "
             "Scegli le 4 notizie più utili o interessanti per chi fa il pane (panettieri e appassionati): mercato di grano e farine, "
             "tecnica, concorsi e fiere, regole nuove, aperture e storie di forni, Basilicata, Germania. Scarta politica, cronaca nera, "

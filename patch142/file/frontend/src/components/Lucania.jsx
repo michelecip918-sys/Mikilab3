@@ -38,9 +38,9 @@ export default function Lucania({ onBack, onNav }) {
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] opacity-90 flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" />Basilicata · Lucania</p>
           <h1 className="font-display text-3xl sm:text-4xl font-black mt-1 leading-tight">{tri("Sapori di Lucania", "Aromen Lukaniens", "Flavours of Lucania")}</h1>
           <p className="text-[15px] mt-2 leading-snug max-w-lg opacity-95">{tri(
-            "MikiLab nasce qui. Michele è lucano: ha imparato il mestiere dai panettieri di Miglionico, a pochi chilometri da Matera, e da vent'anni porta il pane della sua terra tra l'Italia e la Germania.",
-            "MikiLab kommt von hier. Michele ist Lukaner: er hat das Handwerk bei den Bäckern von Miglionico gelernt, wenige Kilometer von Matera, und bringt seit zwanzig Jahren das Brot seiner Heimat zwischen Italien und Deutschland.",
-            "MikiLab was born here. Michele is Lucanian: he learned the trade from the bakers of Miglionico, a few kilometres from Matera, and for twenty years has carried his land's bread between Italy and Germany.")}</p>
+            "Le radici di MikiLab: il grano duro, il lievito madre e i pani della Basilicata. Le ricette e le tecniche di questa terra, spiegate passo per passo.",
+            "Die Wurzeln von MikiLab: Hartweizen, Sauerteig und die Brote der Basilikata. Die Rezepte und Techniken dieser Region, Schritt für Schritt erklärt.",
+            "MikiLab's roots: durum wheat, sourdough and the breads of Basilicata. The recipes and techniques of this land, explained step by step.")}</p>
           <button onClick={() => onNav && onNav("dedica")} className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#fff8ec] text-[#7a3b1d] font-black px-4 py-2.5 text-sm active:scale-95">{tri("Da Miglionico a Stoccarda", "Von Miglionico nach Stuttgart", "From Miglionico to Stuttgart")}<ArrowRight className="w-4 h-4" /></button>
         </div>
       </header>

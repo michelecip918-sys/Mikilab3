@@ -42,7 +42,7 @@ export default function LievitoMichele({ onBack, onNav }) {
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#c9a24a]">{tri("Il cuore di MikiLab", "Das Herz von MikiLab", "The heart of MikiLab")}</p>
             <h1 className="font-display text-3xl font-black leading-tight">{tri("Il lievito madre di Michele", "Micheles Sauerteig", "Michele's sourdough starter")}</h1>
-            <p className="text-[13.5px] text-[#f4efe6]/80 mt-1">{tri("Curato ogni giorno da anni. Ecco il metodo, senza segreti.", "Seit Jahren jeden Tag gepflegt. Hier die Methode, ohne Geheimnisse.", "Cared for every day, for years. Here is the method, no secrets.")}</p>
+            <p className="text-[13.5px] text-[#f4efe6]/80 mt-1">{tri("Il metodo completo, senza segreti: bagnetto, rinfreschi, temperature, problemi e soluzioni.", "Die ganze Methode, ohne Geheimnisse: Bad, Auffrischungen, Temperaturen, Probleme und Lösungen.", "The full method, no secrets: bath, refreshes, temperatures, problems and fixes.")}</p>
           </div>
         </div>
       </header>

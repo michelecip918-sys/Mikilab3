@@ -1,0 +1,83 @@
+
+/* ==========================================================================
+   V144 — «BRACE LUCANA», lo stile di MikiLab. I colori del forno a legna lucano:
+   la brace (ambra calda), il grano duro (oro), il tufo dei Sassi di Matera (crema calda),
+   la notte del fornaio (nero caldo). Testi sempre leggibili (contrasto AA).
+   ========================================================================== */
+:root {
+  --background: 38 42% 94%;          /* tufo #F4EDE1 */
+  --foreground: 25 18% 13%;          /* #27201A */
+  --card: 40 80% 98%;                /* #FFFBF4 */
+  --card-foreground: 25 18% 13%;
+  --popover: 40 80% 98%;
+  --popover-foreground: 25 18% 13%;
+  --primary: 28 75% 36%;             /* rame-ambra #A15C17 (AA sul tufo) */
+  --primary-foreground: 40 100% 98%;
+  --secondary: 36 50% 88%;
+  --secondary-foreground: 25 18% 13%;
+  --muted: 36 40% 88%;
+  --muted-foreground: 28 10% 33%;
+  --accent: 172 78% 24%;             /* verde Sitor #0E6C60 */
+  --accent-foreground: 40 100% 98%;
+  --destructive: 8 60% 42%;
+  --destructive-foreground: 40 100% 98%;
+  --border: 36 30% 80%;
+  --input: 36 30% 80%;
+  --ring: 28 75% 42%;
+}
+.dark, html.ml-notte {
+  --background: 28 18% 8%;           /* notte del fornaio #17130F */
+  --foreground: 36 62% 91%;          /* #F7E8D2 */
+  --card: 28 14% 12%;                /* #221E1A */
+  --card-foreground: 36 62% 91%;
+  --popover: 28 14% 12%;
+  --popover-foreground: 36 62% 91%;
+  --primary: 36 80% 58%;             /* ambra #EBA43F */
+  --primary-foreground: 28 18% 8%;
+  --secondary: 28 12% 17%;
+  --secondary-foreground: 36 62% 91%;
+  --muted: 28 12% 17%;
+  --muted-foreground: 32 24% 70%;
+  --accent: 168 64% 50%;             /* verde Sitor acceso */
+  --accent-foreground: 28 18% 8%;
+  --destructive: 6 70% 58%;
+  --destructive-foreground: 28 18% 8%;
+  --border: 28 10% 24%;
+  --input: 28 10% 24%;
+  --ring: 36 80% 58%;
+}
+.holo-canvas {
+  background:
+    radial-gradient(90% 60% at 50% -12%, rgba(217,130,43,.10), transparent 62%),
+    radial-gradient(55% 40% at 0% 30%, rgba(242,198,109,.14), transparent 60%),
+    linear-gradient(180deg, #F4EDE1 0%, #EFE5D3 100%);
+}
+.dark .holo-canvas, html.ml-notte .holo-canvas {
+  background:
+    radial-gradient(90% 60% at 50% -12%, rgba(217,130,43,.16), transparent 62%),
+    radial-gradient(55% 40% at 100% 85%, rgba(242,198,109,.07), transparent 60%),
+    radial-gradient(140% 120% at 50% 50%, transparent 55%, rgba(0,0,0,.5) 100%),
+    linear-gradient(180deg, #17120E 0%, #100C09 100%);
+}
+.holo-panel { background: #FFFBF4; border-color: #E8D3B2; box-shadow: 0 2px 12px rgba(90,65,30,.08), inset 0 1px 0 rgba(255,255,255,.7); }
+.holo-panel:hover { border-color: #E2B26A; box-shadow: 0 12px 30px rgba(161,92,23,.16); }
+.dark .holo-panel { background: #1F1A15; border-color: #3A3128; box-shadow: 0 10px 30px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,200,150,.05); }
+.dark .holo-panel:hover { border-color: #A8742F; box-shadow: 0 16px 40px rgba(217,130,43,.16); }
+
+/* La striscia di brace in cima alla pagina: ora scorre piano, come il fuoco */
+body::before { height: 3px; background: linear-gradient(90deg, #7A4A1D, #D9822B, #F2C66D, #E9A23B, #7A4A1D, #D9822B); background-size: 300% 100%; animation: mkBraceScorre 9s linear infinite; }
+@keyframes mkBraceScorre { 0% { background-position: 0% 0; } 100% { background-position: 300% 0; } }
+.mk-oro-line { background: linear-gradient(90deg, transparent 0%, #D9822B 20%, #F2C66D 50%, #D9822B 80%, transparent 100%); }
+.mk-oro-text, .mk-brace-text { background: linear-gradient(92deg, #D9822B 0%, #E9A23B 35%, #F2C66D 70%, #F7DFA0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mk-brace-bg { background: linear-gradient(135deg, #D9822B 0%, #E9A23B 45%, #F2C66D 100%); }
+.mk-brace-line { background: linear-gradient(90deg, #7A4A1D, #D9822B, #F2C66D, #D9822B, #7A4A1D); background-size: 200% 100%; animation: mkBraceScorre 7s linear infinite; }
+.mk-brace-alone { background: conic-gradient(from 0deg, #D9822B, #F2C66D, #E9A23B, #7A4A1D, #D9822B); filter: blur(18px); opacity: .55; animation: mkBraceGira 8s linear infinite; }
+@keyframes mkBraceGira { to { transform: rotate(360deg); } }
+.mk-hero-brace { background: radial-gradient(120% 80% at 85% 0%, #3A2812 0%, #1D1710 48%, #15110C 100%); box-shadow: 0 22px 50px rgba(90,60,20,.28), inset 0 0 0 1px rgba(233,162,59,.22); }
+.mk-card-brace { border: 2px solid rgba(217,130,43,.45); background: linear-gradient(135deg, rgba(217,130,43,.12), rgba(242,198,109,.10)); transition: border-color .2s, transform .2s; }
+.mk-card-brace:hover { border-color: #D9822B; transform: translate3d(0,-1px,0); }
+.mk-card-grano { border: 2px solid rgba(242,198,109,.6); background: linear-gradient(135deg, rgba(242,198,109,.18), rgba(233,162,59,.08)); transition: border-color .2s, transform .2s; }
+.mk-card-grano:hover { border-color: #E0A21C; transform: translate3d(0,-1px,0); }
+.holo-root ::selection { background: rgba(233,162,59,.35); }
+@media (prefers-reduced-motion: reduce) { body::before, .mk-brace-line, .mk-brace-alone { animation: none !important; } }
+@media print { .mk-brace-text { color: #A15C17; background: none; } }

@@ -33,9 +33,9 @@ export default function AccademiaHero({ onNav, recipes }) {
   };
 
   const saluto = tri(
-    "Ciao, sono Sitor, l'avatar di Michele. Michele è un fornaio lucano: vent'anni di forno tra la Basilicata e la Germania. Qui impari il pane da zero fino a maestro, gratis. Il polpo sul mio braccio è la sua firma. Scegli da dove cominciare: io ti guido passo per passo.",
-    "Hallo, ich bin Sitor, Micheles Avatar. Michele ist ein Bäcker aus Lukanien: zwanzig Jahre Backstube zwischen der Basilikata und Deutschland. Hier lernst du Brot von null bis zum Meister, kostenlos. Der Oktopus auf meinem Arm ist sein Zeichen. Wähle, womit du anfängst: Ich führe dich Schritt für Schritt.",
-    "Hi, I'm Sitor, Michele's avatar. Michele is a baker from Lucania: twenty years at the oven between Basilicata and Germany. Here you learn bread from zero to master, for free. The octopus on my arm is his signature. Choose where to start: I'll guide you step by step.");
+    "Ciao, sono Sitor, la guida di MikiLab. Qui trovi ricette provate, la calcolatrice dell'impasto, il lievito madre e un'accademia per imparare da zero fino a maestro. È tutto gratis. Dimmi cosa vuoi infornare e ti guido passo per passo, con i tuoi attrezzi e il tuo forno.",
+    "Hallo, ich bin Sitor, der Guide von MikiLab. Hier findest du erprobte Rezepte, den Teigrechner, den Sauerteig und eine Akademie, um von null bis zum Meister zu lernen. Alles kostenlos. Sag mir, was du backen willst, und ich führe dich Schritt für Schritt, mit deinen Geräten und deinem Ofen.",
+    "Hi, I'm Sitor, MikiLab's guide. Here you'll find tested recipes, the dough calculator, sourdough and an academy to learn from zero to master. It's all free. Tell me what you want to bake and I'll guide you step by step, with your own equipment and oven.");
   const ascolta = () => {
     if (parla) { stopTTS(); setParla(false); return; }
     setParla(true);
@@ -43,7 +43,7 @@ export default function AccademiaHero({ onNav, recipes }) {
   };
   const passa = async () => {
     const url = `https://mikilab.de/${lang === "de" || lang === "en" ? lang : "it"}/`;
-    const testo = tri("Ti passo MikiLab: impari il pane da un fornaio lucano, da zero a maestro, gratis.", "Ich schicke dir MikiLab: Brot lernen von einem lukanischen Bäcker, von null bis zum Meister, kostenlos.", "Here's MikiLab: learn bread from a Lucanian baker, from zero to master, for free.");
+    const testo = tri("Ti passo MikiLab: ricette di pane, pizza e dolci provate, calcoli e una guida passo per passo, gratis.", "Ich schicke dir MikiLab: erprobte Rezepte für Brot, Pizza und Süßes, Berechnungen und eine Anleitung Schritt für Schritt, kostenlos.", "Here's MikiLab: tested bread, pizza and pastry recipes, calculators and a step-by-step guide, for free.");
     try {
       if (navigator.share) { await navigator.share({ title: "MikiLab", text: testo, url }); return; }
       await navigator.clipboard.writeText(`${testo} ${url}`);
@@ -72,12 +72,12 @@ export default function AccademiaHero({ onNav, recipes }) {
           <div className="relative p-5 sm:p-7 sm:order-1 -mt-10 sm:mt-0 z-[2]">
             <p className="text-[11px] font-black uppercase tracking-[0.22em] text-[#ffc247]">{tri("Arte bianca · dalla Basilicata", "Bäckerhandwerk · aus der Basilikata", "The art of bread · from Basilicata")}</p>
             <h1 className="font-display text-[31px] sm:text-[42px] font-black leading-[1.04] mt-1.5">
-              {tri("Impara il pane da un ", "Lerne Brot von einem ", "Learn bread from a ")}<span className="mk-brace-text">{tri("fornaio lucano.", "lukanischen Bäcker.", "Lucanian baker.")}</span>
+              {tri("Il pane, ", "Brot backen, ", "Bread, ")}<span className="mk-brace-text">{tri("da zero a maestro.", "von null bis zum Meister.", "from zero to master.")}</span>
             </h1>
             <p className="text-[14.5px] text-[#f8ead6]/85 mt-2 leading-snug">{tri(
-              "Vent'anni di forno tra la Basilicata e la Germania, ricette provate, un'accademia per studiare e Sitor che ti guida passo per passo. Tutto gratis.",
-              "Zwanzig Jahre Backstube zwischen der Basilikata und Deutschland, erprobte Rezepte, eine Akademie zum Lernen und Sitor, der dich Schritt für Schritt führt. Alles kostenlos.",
-              "Twenty years at the oven between Basilicata and Germany, tested recipes, an academy to study in, and Sitor guiding you step by step. All free.")}</p>
+              "Ricette provate, calcoli dell'impasto, lievito madre, accademia con esami e Sitor che ti guida passo per passo con i tuoi attrezzi. Tutto gratis.",
+              "Erprobte Rezepte, Teigberechnung, Sauerteig, eine Akademie mit Prüfungen und Sitor, der dich Schritt für Schritt mit deinen Geräten führt. Alles kostenlos.",
+              "Tested recipes, dough calculations, sourdough, an academy with exams and Sitor guiding you step by step with your own equipment. All free.")}</p>
             <div className="mt-3.5 flex flex-wrap gap-2">
               <button data-testid="hero-ascolta" onClick={ascolta} className="inline-flex items-center gap-2 rounded-xl px-3.5 py-2.5 font-black text-[13.5px] text-[#140d09] mk-brace-bg active:scale-95">
                 <Volume2 className="w-4 h-4" />{parla ? tri("Ferma", "Stopp", "Stop") : tri("Ascolta Sitor", "Sitor hören", "Listen to Sitor")}
