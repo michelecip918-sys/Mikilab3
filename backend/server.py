@@ -1299,6 +1299,8 @@ for _k in list(vars(_mod_data_cleanup)):  # noqa: E402  ri-esporta nel core i si
         globals()[_k] = getattr(_mod_data_cleanup, _k)
 
 import v142_giornale as _mod_v142_giornale  # noqa: E402  V142: il Giornale del Forno
+import v147_ricette_michele as _mod_v147  # noqa: E402,F401  V147: tutte le ricette segnate come provate da Michele (una volta)
+import v148_panettoni as _mod_v148  # noqa: E402,F401  V148: panettoni con 150 g di lievito madre e il metodo di Michele (una volta)
 for _k in list(vars(_mod_v142_giornale)):  # noqa: E402
     if _k != '_core' and not _k.startswith('__') and _k not in globals():
         globals()[_k] = getattr(_mod_v142_giornale, _k)

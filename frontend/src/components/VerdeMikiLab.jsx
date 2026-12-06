@@ -54,7 +54,7 @@ export default function VerdeMikiLab({ onBack, onOpenRecipe }) {
         <div className="mt-2 space-y-1.5">
           {regole.map(([t, d]) => <p key={t} className="text-[13.5px] text-foreground/90 leading-relaxed"><b>{t}:</b> {d}</p>)}
         </div>
-        <p className="text-[12px] text-muted-foreground mt-2">{tri("Le ricette nuove alla canapa sono scritte da Sitor (IA) col metodo di Michele: restano «bozza» finché Michele non le prova.", "Die neuen Hanf-Rezepte hat Sitor (KI) nach Micheles Methode geschrieben: sie bleiben «Entwurf», bis Michele sie ausprobiert hat.", "The new hemp recipes are written by Sitor (AI) with Michele's method: they stay «draft» until Michele has tried them.")}</p>
+        <p className="text-[12px] text-muted-foreground mt-2">{tri("Ricette di Michele, provate da lui.", "Rezepte von Michele, von ihm erprobt.", "Michele's recipes, tested by him.")}</p>
       </section>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">

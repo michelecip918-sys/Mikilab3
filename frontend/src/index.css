@@ -417,3 +417,65 @@ body::before { height: 3px; background: linear-gradient(90deg, #7A1F05, #FF5A1F,
 .holo-root ::selection { background: rgba(255,138,61,.35); }
 @media (prefers-reduced-motion: reduce) { body::before, .mk-brace-line, .mk-brace-alone { animation: none !important; } }
 @media print { .mk-brace-text { color: #BC410C; background: none; } }
+
+/* ==========================================================================
+   V147 — COLORI CALMI. Ambra e grano su crema, niente rosso acceso, niente effetti che lampeggiano.
+   Questo blocco sta in fondo e vale su tutto quello che c'è sopra.
+   ========================================================================== */
+:root {
+  --background: 38 42% 94%;
+  --foreground: 25 18% 13%;
+  --card: 40 60% 98%;
+  --card-foreground: 25 18% 13%;
+  --popover: 40 60% 98%;
+  --popover-foreground: 25 18% 13%;
+  --primary: 28 70% 35%;
+  --primary-foreground: 40 100% 98%;
+  --secondary: 36 35% 89%;
+  --secondary-foreground: 25 18% 13%;
+  --muted: 36 30% 89%;
+  --muted-foreground: 28 10% 34%;
+  --accent: 160 30% 32%;
+  --accent-foreground: 40 100% 98%;
+  --destructive: 6 60% 42%;
+  --destructive-foreground: 40 100% 98%;
+  --border: 36 26% 82%;
+  --input: 36 26% 82%;
+  --ring: 28 70% 42%;
+}
+.dark, html.ml-notte {
+  --background: 28 16% 8%;
+  --foreground: 36 45% 90%;
+  --card: 28 12% 12%;
+  --card-foreground: 36 45% 90%;
+  --popover: 28 12% 12%;
+  --popover-foreground: 36 45% 90%;
+  --primary: 36 70% 60%;
+  --primary-foreground: 28 16% 8%;
+  --secondary: 28 10% 17%;
+  --secondary-foreground: 36 45% 90%;
+  --muted: 28 10% 17%;
+  --muted-foreground: 32 16% 68%;
+  --accent: 160 35% 50%;
+  --accent-foreground: 28 16% 8%;
+  --destructive: 6 65% 58%;
+  --destructive-foreground: 28 16% 8%;
+  --border: 28 8% 24%;
+  --input: 28 8% 24%;
+  --ring: 36 70% 60%;
+}
+.holo-canvas { background: linear-gradient(180deg, #F4EDE1 0%, #EFE6D6 100%); }
+.dark .holo-canvas, html.ml-notte .holo-canvas { background: linear-gradient(180deg, #17130F 0%, #110E0B 100%); }
+.holo-panel { background: #FFFCF6; border-color: #E6D8C2; box-shadow: 0 1px 8px rgba(80,60,30,.06); }
+.holo-panel:hover { border-color: #D7B98A; box-shadow: 0 8px 22px rgba(80,60,30,.10); }
+.dark .holo-panel { background: #201C18; border-color: #3A332B; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.dark .holo-panel:hover { border-color: #8C6A3A; }
+body::before { height: 2px; background: linear-gradient(90deg, #C9A46A, #E2B26A, #C9A46A); animation: none; }
+.mk-oro-line { background: linear-gradient(90deg, transparent 0%, #C9A46A 25%, #E2B26A 50%, #C9A46A 75%, transparent 100%); }
+.mk-oro-text, .mk-brace-text { background: none; -webkit-background-clip: initial; background-clip: initial; color: hsl(var(--primary)); }
+.mk-brace-bg { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)) !important; }
+.mk-brace-line { background: linear-gradient(90deg, #C9A46A, #E2B26A, #C9A46A); animation: none; }
+.mk-brace-alone { display: none; }
+.mk-hero-brace { background: #221D18; box-shadow: 0 12px 30px rgba(40,30,20,.18); }
+.mk-card-brace, .mk-card-grano { border: 1px solid hsl(var(--border)); background: hsl(var(--card)); }
+.mk-card-brace:hover, .mk-card-grano:hover { border-color: hsl(var(--primary)); transform: none; }

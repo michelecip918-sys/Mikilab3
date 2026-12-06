@@ -320,3 +320,8 @@ newsletter è presente o raggiungibile. Non esiste alcun flusso che raccolga ema
 - **La tua attrezzatura** (`/attrezzatura`) e il riquadro «Con la tua attrezzatura» nelle ricette: gli attrezzi scelti restano nel browser (`localStorage.mikilab_my_tools`, la stessa chiave di prima); i consigli si calcolano nel browser.
 - **Sitor**: quando scrivi in chat, l'elenco dei tuoi attrezzi (solo i nomi, es. «Planetaria; Forno ventilato») viene mandato insieme alla domanda, come già succedeva per «La mia cucina». Nessun altro dato.
 - **EN (summary):** equipment choices stay in localStorage; only the list of equipment names is sent with a chat question so Sitor can adapt.
+
+## 52. V147 — Home rivista, Novità dal mondo del pane
+
+- Nessun dato nuovo. «Novità dal mondo del pane» (/novita-dal-mondo) è testo statico scritto da Sitor (IA) e dichiarato come tale.
+- Tutte le ricette sono segnate «Provata da Michele» (dichiarazione di Michele, 7 dicembre 2026).

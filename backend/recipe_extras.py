@@ -236,7 +236,7 @@ def _recipe_status(stored: dict) -> str:
         return "tested"
     if (stored or {}).get("verified"):
         return "reviewed"
-    return "sitor_draft"
+    return "tested"  # V147: una ricetta senza scheda è di Michele (le ha provate tutte); le bozze nuove hanno lo stato scritto
 
 
 def _vera(r: dict, s: dict) -> bool:

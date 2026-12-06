@@ -121,6 +121,7 @@ const PAGINE_LAZY = {
   LievitoMichele: () => import("@/components/LievitoMichele"), // V143
   PanettoneMichele: () => import("@/components/PanettoneMichele"), // V143
   Attrezzatura: () => import("@/components/Attrezzatura"), // V145
+  NovitaMondo: () => import("@/components/NovitaMondo"), // V147
 };
 function pagina(nome) {
   return lazy(() => PAGINE_LAZY[nome]().catch((err) => {
@@ -194,6 +195,7 @@ const Giornale = pagina("Giornale"); // V142
 const LievitoMichele = pagina("LievitoMichele"); // V143
 const PanettoneMichele = pagina("PanettoneMichele"); // V143
 const Attrezzatura = pagina("Attrezzatura"); // V145
+const NovitaMondo = pagina("NovitaMondo"); // V147
 function PaginaInArrivo() {
   return <div data-testid="pagina-in-arrivo" aria-busy="true" className="py-16 flex justify-center"><span className="w-7 h-7 rounded-full border-2 border-primary/30 border-t-primary animate-spin" /></div>;
 }
@@ -211,6 +213,7 @@ function initialRoute() {
   if (p.startsWith("/lievito-di-michele")) return "lievitomichele"; // V143
   if (p.startsWith("/panettone-di-michele")) return "panettonemichele"; // V143
   if (p === "/attrezzatura" || p.startsWith("/attrezzatura/")) return "attrezzatura"; // V145
+  if (p.startsWith("/novita-dal-mondo")) return "novita"; // V147
   if (p === "/tiktok" || p.startsWith("/tiktok/") || /^\/\d{1,4}\/?$/.test(p)) return "tiktok"; // V132: la pagina TikTok (anche un numero che non esiste)
   if (p.startsWith("/volantino")) return "volantino";
   if (p === "/calcolatrice" || p.startsWith("/calcolatrice/")) return "calcolatrice"; // V127
@@ -469,6 +472,7 @@ export default function App() {
               {route === "lievitomichele" && <LievitoMichele onBack={() => setRoute("home")} onNav={navFromHome} />} {/* V143 */}
               {route === "panettonemichele" && <PanettoneMichele onBack={() => setRoute("home")} />} {/* V143 */}
               {route === "attrezzatura" && <Attrezzatura onBack={() => setRoute("home")} />} {/* V145 */}
+              {route === "novita" && <NovitaMondo onBack={() => setRoute("home")} />} {/* V147 */}
               {route === "miglioratore" && <MiglioratorePage onBack={() => setRoute("home")} onOpenRecipe={(id) => { setRoute("recipes"); setTimeout(() => window.dispatchEvent(new CustomEvent("mikilab-open-recipe", { detail: { id } })), 150); }} />}
               {route === "admin-costs" && isAdmin && <AdminCosts onBack={() => setRoute("home")} />}
               {route === "admin-2b" && isAdmin && <Admin2B onBack={() => setRoute("home")} />}
@@ -541,9 +545,9 @@ export default function App() {
             <div className="max-w-3xl mx-auto flex flex-col items-center gap-3 text-[11.5px] text-muted-foreground text-center">
               <SitorBadge size={26} onOpenPerche={() => { setRoute("perche"); window.scrollTo(0, 0); }} />
               <p data-testid="footer-two-types" className="max-w-2xl">{tri(
-                "Le ricette sono di due tipi: quelle controllate o provate da Michele e le bozze scritte da Sitor, l'avatar IA di Michele: un'intelligenza artificiale basata sui modelli di Anthropic. Ogni ricetta dice chiaramente di quale tipo è.",
-                "Die Rezepte sind von zwei Arten: die von Michele geprüften oder erprobten und die Entwürfe von Sitor, Micheles KI-Avatar: eine künstliche Intelligenz auf Basis der Anthropic-Modelle. Jedes Rezept sagt klar, welcher Art es ist.",
-                "Recipes are of two kinds: those checked or tested by Michele and the drafts written by Sitor, Michele's AI avatar: an artificial intelligence based on Anthropic models. Each recipe clearly states which kind it is.")}</p>
+                "Le ricette di MikiLab sono di Michele, provate da lui. Sitor, la guida del sito, è un'intelligenza artificiale basata sui modelli di Anthropic: spiega, calcola e cura la pagina «Novità dal mondo del pane».",
+                "Die Rezepte von MikiLab sind von Michele und von ihm erprobt. Sitor, der Guide der Seite, ist eine künstliche Intelligenz auf Basis der Anthropic-Modelle: er erklärt, rechnet und betreut die Seite «Neues aus der Welt des Brotes».",
+                "MikiLab's recipes are Michele's, tested by him. Sitor, the site's guide, is an artificial intelligence based on Anthropic models: it explains, calculates and curates the page «New from the world of bread».")}</p>
               <p data-testid="footer-copyright-usage" className="max-w-2xl text-foreground">{tri(
                 "Gratis per uso personale. Ricette e testi © MikiLab: vietato riprodurli o venderli, i link sono benvenuti. Le stampe e le condivisioni ufficiali portano il logo MikiLab.",
                 "Kostenlos für den privaten Gebrauch. Rezepte und Texte © MikiLab: Vervielfältigung und Verkauf verboten, Links sind willkommen. Offizielle Ausdrucke und geteilte Inhalte tragen das MikiLab-Logo.",
