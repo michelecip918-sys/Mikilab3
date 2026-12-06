@@ -290,3 +290,27 @@ newsletter è presente o raggiungibile. Non esiste alcun flusso che raccolga ema
 - Cambiano solo gli indirizzi e le intestazioni che legge Google (`<link rel="canonical">`, `hreflang`, `public/sitemap.xml`): nessun dato nuovo, nessun invio.
 - La lingua si legge dal prefisso dell'indirizzo (`/it/`, `/de/`, `/en/`). Senza prefisso valgono, come prima, la scelta salvata (`localStorage.mikilab_lang`) e poi la lingua del browser. La scelta salvata si scrive alla prima visita e quando la persona usa il selettore delle lingue; aprire un link in un'altra lingua non la cambia più.
 - **EN (summary):** the language now comes from the URL prefix; canonical/hreflang tags and the sitemap list every page in three languages; no new data is collected or sent; the stored language preference (`mikilab_lang`) is written only on first visit or when the user picks a language.
+
+## 48. V142 — Accademia MikiLab, Prova della settimana, Sapori di Lucania
+
+- **Accademia** (`/accademia`): risposte, risultati migliori e livelli superati restano nel browser, `localStorage.mikilab_accademia`; il nome sull'attestato è facoltativo e resta lì. L'attestato (immagine PNG) si disegna nel browser e si scarica o si condivide con il menu del telefono. Nessun invio al server, nessun account.
+- **Prova della settimana** (`/sfida`): la ricetta e il compito si scelgono dal numero della settimana, nel browser; la scheda del fornaio resta in `localStorage.mikilab_prova_settimana`; la cartolina si disegna nel browser. Il collegamento al profilo TikTok si apre solo se la persona lo tocca.
+- **Sapori di Lucania** (`/lucania`): usa solo l'elenco pubblico delle ricette, già scaricato dal sito.
+- **Il Giornale del Forno** (`/giornale`, `GET /api/giornale` pubblico): notizie scritte con parole proprie, ognuna con il link alla fonte (si apre solo se la persona lo tocca, `rel="noopener noreferrer nofollow"`). Le notizie le scrive da solo il server: due volte a settimana legge i titoli pubblici di Google News (RSS) su pane, panifici, farine e grano, e Sitor (IA, stessa chiave già usata dal sito) ne sceglie e riassume quattro con parole sue, più un breve «Diario di Sitor»; nessun dato dei visitatori entra nella richiesta. In più c'è un file JSON pubblico sul Google Drive di Michele (`MikiLab_Giornale_feed.json`), che il server scarica al massimo ogni 30 minuti (nessun dato dei visitatori viene inviato a Google: la richiesta parte dal server); l'admin può aggiungerne a mano (`POST /api/giornale/import`) o nasconderle (`DELETE /api/giornale/{id}`). Collezioni nuove `giornale` e `giornale_nascoste`. Nessun dato dei visitatori.
+- **Lo sfondo vivo** (grano, farina, forno, lievito; luce secondo l'ora): solo CSS nel browser. Rispetta «riduci il movimento» del telefono; si spegne con `localStorage.mikilab_sfondo = "off"`.
+- **EN (summary):** academy progress, the optional certificate name and the weekly scorecard stay in localStorage; certificate and share card are drawn in the browser; the Oven Gazette is a public, admin-published news list with source links (new `giornale` collection, no visitor data); the animated background is CSS-only and honours reduced motion; no accounts, no tracking.
+
+## 49. V143 — Il lievito di Michele, il panettone di Michele, la scheda del miglioratore
+
+- **Il lievito madre di Michele** (`/lievito-di-michele`) e il riquadro «Il lievito madre di Michele» dentro le ricette col lievito madre: grammi e orari dei rinfreschi si calcolano nel browser dall'ora scelta; nulla viene salvato o inviato.
+- **Il panettone di Michele** (`/panettone-di-michele`): pezzi, gusti e passi fatti restano nel browser, `localStorage.mikilab_panettone_michele`. «Sitor, leggi» usa la voce già esistente del sito (vedi sezioni sulla voce).
+- **La scheda tecnica del miglioratore**: solo testi.
+- **EN (summary):** refresh plans are computed in the browser; panettone choices and progress stay in localStorage; no new data is collected or sent.
+
+## 50. V144 — Stile «Brace lucana», avatar col polpo, server più leggero
+
+- **Avatar all'apertura e in Home**: solo l'immagine già pubblicata `sitor_official.webp`; nessun dato. La schermata d'apertura usa come prima `sessionStorage.mikilab_splash_shown`.
+- **«Ascolta Sitor»**: la voce del dispositivo (vedi sezioni sulla voce); nessun invio al server.
+- **«Passa MikiLab a un amico»**: usa la condivisione del telefono (Web Share) o copia il link negli appunti; MikiLab non vede a chi lo mandi.
+- **Server**: la lista pubblica delle ricette viene tenuta in memoria per 5 minuti (uguale per tutti, senza dati personali); chi ha una sessione (admin) la riceve sempre fresca.
+- **EN (summary):** visual restyle, avatar image, device voice, device share sheet; the server caches the public recipe list for 5 minutes. No new personal data is collected.

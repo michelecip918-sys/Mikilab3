@@ -44,6 +44,7 @@ import { isNightMode, applyNightMode } from "@/lib/notte";
 import FestaLancio, { festaIsToday } from "@/components/FestaLancio";
 import { recipeIdFromLocation } from "@/lib/recipeSeo";
 import { pathForRoute, applyPageMeta } from "@/lib/pagine"; // V112
+import SfondoForno from "@/components/SfondoForno"; // V142: lo sfondo vivo del forno
 // V90 — il gusto di giocare: festa, medaglie, sorprendimi
 import Festa from "@/components/Festa";
 import Sorprendimi from "@/components/Sorprendimi";
@@ -113,6 +114,12 @@ const PAGINE_LAZY = {
   BancoEditor: () => import("@/components/BancoMichele"),
   TikTokPagina: () => import("@/components/TikTokPagina"),
   DilloASitor: () => import("@/components/DilloASitor"), // V136
+  Accademia: () => import("@/components/Accademia"), // V142
+  Lucania: () => import("@/components/Lucania"), // V142
+  ProvaSettimana: () => import("@/components/ProvaSettimana"), // V142
+  Giornale: () => import("@/components/Giornale"), // V142
+  LievitoMichele: () => import("@/components/LievitoMichele"), // V143
+  PanettoneMichele: () => import("@/components/PanettoneMichele"), // V143
 };
 function pagina(nome) {
   return lazy(() => PAGINE_LAZY[nome]().catch((err) => {
@@ -179,6 +186,12 @@ const Libretto = pagina("Libretto");
 const BancoEditor = pagina("BancoEditor");
 const TikTokPagina = pagina("TikTokPagina");
 const DilloASitor = pagina("DilloASitor"); // V136
+const Accademia = pagina("Accademia"); // V142
+const Lucania = pagina("Lucania"); // V142
+const ProvaSettimana = pagina("ProvaSettimana"); // V142
+const Giornale = pagina("Giornale"); // V142
+const LievitoMichele = pagina("LievitoMichele"); // V143
+const PanettoneMichele = pagina("PanettoneMichele"); // V143
 function PaginaInArrivo() {
   return <div data-testid="pagina-in-arrivo" aria-busy="true" className="py-16 flex justify-center"><span className="w-7 h-7 rounded-full border-2 border-primary/30 border-t-primary animate-spin" /></div>;
 }
@@ -189,6 +202,12 @@ function initialRoute() {
   const p = (window.location.pathname || "").toLowerCase().replace(/^\/(it|de|en)(?=\/|$)/, "") || "/"; // V117: /de/… e /en/… come le pagine normali
   if (p.startsWith("/ricetta/") || recipeIdFromLocation()) return "recipes"; // V132: anche i link «?ricetta=» e i numeri delle ricette (mikilab.de/42)
   if (p === "/dillo-a-sitor" || p.startsWith("/dillo-a-sitor/")) return "dillo"; // V136
+  if (p === "/accademia" || p.startsWith("/accademia/")) return "accademia"; // V142
+  if (p === "/lucania" || p.startsWith("/lucania/")) return "lucania"; // V142
+  if (p === "/sfida" || p.startsWith("/sfida/")) return "sfida"; // V142
+  if (p === "/giornale" || p.startsWith("/giornale/")) return "giornale"; // V142
+  if (p.startsWith("/lievito-di-michele")) return "lievitomichele"; // V143
+  if (p.startsWith("/panettone-di-michele")) return "panettonemichele"; // V143
   if (p === "/tiktok" || p.startsWith("/tiktok/") || /^\/\d{1,4}\/?$/.test(p)) return "tiktok"; // V132: la pagina TikTok (anche un numero che non esiste)
   if (p.startsWith("/volantino")) return "volantino";
   if (p === "/calcolatrice" || p.startsWith("/calcolatrice/")) return "calcolatrice"; // V127
@@ -355,6 +374,7 @@ export default function App() {
       <SplashScreen />
       <div className="holo-root min-h-screen font-sans selection:bg-muted selection:text-foreground">
         <div className="holo-canvas" aria-hidden />
+        <SfondoForno />
         <div className="relative z-10 flex flex-col min-h-screen">
           <header data-testid="app-header" className="sticky top-0 z-50 border-b border-border/15 bg-background/85 backdrop-blur-xl px-3 sm:px-4 py-2.5">
             <div className="max-w-6xl mx-auto flex items-center justify-between gap-2">
@@ -439,6 +459,12 @@ export default function App() {
               {route === "verde" && <VerdeMikiLab onBack={() => setRoute("home")} onOpenRecipe={(id) => { setRoute("recipes"); setTimeout(() => window.dispatchEvent(new CustomEvent("mikilab-open-recipe", { detail: { id } })), 150); }} />}
               {route === "tiktok" && <TikTokPagina onBack={() => setRoute("home")} onNav={navFromHome} />} {/* V132 */}
               {route === "dillo" && <DilloASitor onBack={() => setRoute("home")} onNav={navFromHome} />} {/* V136: Dillo a Sitor */}
+              {route === "accademia" && <Accademia onBack={() => setRoute("home")} onNav={navFromHome} />} {/* V142 */}
+              {route === "lucania" && <Lucania onBack={() => setRoute("home")} onNav={navFromHome} />} {/* V142 */}
+              {route === "sfida" && <ProvaSettimana onBack={() => setRoute("home")} onNav={navFromHome} />} {/* V142 */}
+              {route === "giornale" && <Giornale onBack={() => setRoute("home")} />} {/* V142 */}
+              {route === "lievitomichele" && <LievitoMichele onBack={() => setRoute("home")} onNav={navFromHome} />} {/* V143 */}
+              {route === "panettonemichele" && <PanettoneMichele onBack={() => setRoute("home")} />} {/* V143 */}
               {route === "miglioratore" && <MiglioratorePage onBack={() => setRoute("home")} onOpenRecipe={(id) => { setRoute("recipes"); setTimeout(() => window.dispatchEvent(new CustomEvent("mikilab-open-recipe", { detail: { id } })), 150); }} />}
               {route === "admin-costs" && isAdmin && <AdminCosts onBack={() => setRoute("home")} />}
               {route === "admin-2b" && isAdmin && <Admin2B onBack={() => setRoute("home")} />}

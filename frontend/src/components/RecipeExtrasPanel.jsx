@@ -8,6 +8,7 @@ import { mkTri } from "@/i18n/triMaps";
 import { api, siteSettingsApi } from "@/lib/api";
 import { toast } from "sonner";
 import BroselBox from "@/components/BroselBox"; // V121
+import LievitoPerRicetta from "@/components/LievitoPerRicetta"; // V143
 import TikTokRicetta from "@/components/TikTokRicetta"; // V132
 import { Home, ChefHat, Lightbulb, Wrench, AlertTriangle, ShieldAlert, Beaker, Save, Check, CalendarClock } from "lucide-react";
 
@@ -124,6 +125,7 @@ export default function RecipeExtrasPanel({ recipe, isAdmin = false, scaleG = 0 
       </button>
       {((Number(recipe.bulk_fermentation_hours) || 0) + (Number(recipe.proofing_hours) || 0)) >= 4 && <CalendarReminder recipe={recipe} />}
       <BroselBox recipe={recipe} flour={flour} /> {/* V121: il tocco di Michele */}
+      <LievitoPerRicetta recipe={recipe} flour={flour} /> {/* V143: il lievito di Michele per questa ricetta */}
       <RecipeShareActions recipe={recipe} ex={ex} doses={doses} tri={tri} lang={lang} />
       <button data-testid="mark-done" onClick={toggleDone}
         className={`w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-2xl font-bold text-sm active:scale-[0.98] transition-all border ${done ? "bg-accent border-accent text-white" : "bg-transparent border-border text-foreground hover:border-accent"}`}>

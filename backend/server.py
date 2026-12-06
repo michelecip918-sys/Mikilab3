@@ -22,8 +22,15 @@ import bcrypt
 import secrets
 from datetime import datetime, timezone, timedelta
 
-from emergentintegrations.llm.chat import LlmChat, UserMessage, TextDelta, StreamDone, ImageContent
-from elevenlabs import ElevenLabs, VoiceSettings
+# V144: le librerie dell'IA si caricano solo alla prima domanda a Sitor (memoria più leggera all'avvio)
+from v144_veloce import Pigro as _Pigro, CacheRicette as _CacheRicette  # V144
+LlmChat = _Pigro("emergentintegrations.llm.chat", "LlmChat")
+UserMessage = _Pigro("emergentintegrations.llm.chat", "UserMessage")
+TextDelta = _Pigro("emergentintegrations.llm.chat", "TextDelta")
+StreamDone = _Pigro("emergentintegrations.llm.chat", "StreamDone")
+ImageContent = _Pigro("emergentintegrations.llm.chat", "ImageContent")
+ElevenLabs = _Pigro("elevenlabs", "ElevenLabs")
+VoiceSettings = _Pigro("elevenlabs", "VoiceSettings")
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -137,7 +144,7 @@ def gate_org(request) -> str:
 _PUBLIC_GET_ALLOW = (
     "/api/recipes", "/api/recipe-extras", "/api/techniques", "/api/equipment-guide",
     "/api/site-settings", "/api/auth/me", "/api/health", "/api/sitemap",
-    "/api/learning-path", "/api/site-pages",
+    "/api/learning-path", "/api/site-pages", "/api/giornale",  # V142: il Giornale del Forno si legge in pubblico
     "/api/time", "/api/live", "/api/features",
     "/api/experiments", "/api/flour-types", "/api/bread-calendar", "/api/palato-tips",
 )
@@ -1291,8 +1298,13 @@ for _k in list(vars(_mod_data_cleanup)):  # noqa: E402  ri-esporta nel core i si
     if _k != '_core' and not _k.startswith('__') and _k not in globals():
         globals()[_k] = getattr(_mod_data_cleanup, _k)
 
+import v142_giornale as _mod_v142_giornale  # noqa: E402  V142: il Giornale del Forno
+for _k in list(vars(_mod_v142_giornale)):  # noqa: E402
+    if _k != '_core' and not _k.startswith('__') and _k not in globals():
+        globals()[_k] = getattr(_mod_v142_giornale, _k)
+
 # --- Sync finale cross-modulo: ogni modulo vede TUTTI i simboli del core (indipendente dall'ordine di import) ---
-for _m in (_mod_recipes, _mod_auth, _mod_recipe_extras, _mod_sitor_public, _mod_manuale_pages, _mod_stadio_2b, _mod_data_cleanup):  # noqa: E402
+for _m in (_mod_recipes, _mod_auth, _mod_recipe_extras, _mod_sitor_public, _mod_manuale_pages, _mod_stadio_2b, _mod_data_cleanup, _mod_v142_giornale):  # noqa: E402
     for _k, _v in list(globals().items()):
         if not _k.startswith('__') and _k not in _m.__dict__:
             _m.__dict__[_k] = _v
@@ -1300,6 +1312,7 @@ from recipes import _LANG_NAMES  # noqa: E402,F401
 
 app.include_router(api_router)
 
+app.add_middleware(_CacheRicette)  # V144: lista pubblica delle ricette pronta e compressa (5 min, svuotata a ogni modifica)
 app.add_middleware(GateMiddleware)
 
 app.add_middleware(

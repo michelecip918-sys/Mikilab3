@@ -5,6 +5,7 @@ import { recipesApi } from "@/lib/api";
 import { ChevronLeft, FlaskConical, Leaf, Scale, Sparkles, AlertTriangle, Replace } from "lucide-react";
 import { MIX, DOSE, fmtL, substitutes } from "@/lib/improver";
 import HomemadeBox from "@/components/HomemadeBox"; // V122
+import MiglioratoreScheda from "@/components/MiglioratoreScheda"; // V143
 
 const PUB = process.env.PUBLIC_URL || "";
 
@@ -128,6 +129,7 @@ export default function MiglioratorePage({ onBack, onOpenRecipe }) {
       </div>
 
       <HomemadeBox L={L} /> {/* V122 */}
+      <MiglioratoreScheda L={L} /> {/* V143: la scheda tecnica */}
 
       {/* Sostituzioni */}
       <div data-testid="miglioratore-subs">

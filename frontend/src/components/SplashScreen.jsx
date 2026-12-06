@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
+import SitorPolpo from "@/components/SitorPolpo";
+import { useLang } from "@/i18n/LanguageContext";
+import { mkTri } from "@/i18n/triMaps";
 
-const PUB = process.env.PUBLIC_URL;
-
-// Splash d'avvio (una volta per sessione): nuovo logo MikiLab che pulsa con luce ciano.
+// V144 — APPENA APRI MIKILAB: l'avatar di Michele, grande, col suo polpo acceso sull'avambraccio.
+// Una volta per sessione, 2,8 secondi (un tocco la chiude prima). Prima c'era il logo piccolo, dove il polpo non si vedeva.
 export default function SplashScreen() {
+  const { lang } = useLang();
+  const tri = (i, d, e) => mkTri(lang)(i, d, e);
   const [show, setShow] = useState(() => {
     try { return !sessionStorage.getItem("mikilab_splash_shown"); } catch { return true; }
   });
@@ -12,40 +16,26 @@ export default function SplashScreen() {
     setShow(false);
   };
   useEffect(() => {
-    if (!show) return;
-    const t = setTimeout(dismiss, 2600);
+    if (!show) return undefined;
+    const t = setTimeout(dismiss, 2800);
     return () => clearTimeout(t);
   }, [show]);
 
   if (!show) return null;
   return (
-    <div
-      data-testid="splash-screen"
-      className="splash-wrap fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-background"
-      onClick={dismiss}
-    >
-      <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_42%,#0b2a2b_0%,#030712_66%)]" />
-      <div className="absolute inset-0 z-0 opacity-[0.18] bg-[linear-gradient(to_right,#FF6B0014_1px,transparent_1px),linear-gradient(to_bottom,#FF6B0014_1px,transparent_1px)] bg-[size:3rem_3rem]" />
-
-      <div className="relative z-10 flex flex-col items-center">
-        <div className="relative w-32 h-32 flex items-center justify-center">
-          {/* Anelli radar ciano che pulsano verso l'esterno */}
-          <span className="splash-ring" style={{ animationDelay: "0s" }} />
-          <span className="splash-ring" style={{ animationDelay: ".7s" }} />
-          <span className="splash-ring" style={{ animationDelay: "1.4s" }} />
-          {/* Logo con glow ciano che respira */}
-          <div className="splash-logo relative w-24 h-24 rounded-3xl overflow-hidden border border-border/40 bg-background">
-            <img src={`${PUB}/logo-emblem.webp?v=116`} alt="MikiLab" className="w-full h-full object-contain" />
-          </div>
-        </div>
-
-        <h1 className="splash-title mt-7 font-display text-3xl sm:text-4xl font-black tracking-[0.18em] text-foreground uppercase">
-          MIKILAB
-        </h1>
-        <p className="font-mono-data text-[10px] sm:text-[11px] uppercase tracking-[0.38em] text-muted-foreground/70 mt-2.5">
-          Il Manuale di Sitor
-        </p>
+    <div data-testid="splash-screen" onClick={dismiss}
+      className="splash-wrap fixed inset-0 z-[9999] flex flex-col items-center justify-center px-6"
+      style={{ background: "radial-gradient(ellipse at 50% 38%,#3a1a0c 0%,#140d09 58%,#0b0705 100%)" }}>
+      <div className="relative w-[min(78vw,340px)]">
+        <div className="absolute -inset-3 rounded-[2.4rem] mk-brace-alone" aria-hidden />
+        <SitorPolpo testid="splash-avatar" fade={false} className="relative rounded-[2rem] border-2 border-[#ff8a3d]/70 shadow-[0_20px_60px_rgba(255,90,31,.35)]"
+          alt={tri("Sitor, l'avatar IA di Michele", "Sitor, Micheles KI-Avatar", "Sitor, Michele's AI avatar")}
+          etichetta={tri("Il polpo: la firma di Michele", "Der Oktopus: Micheles Zeichen", "The octopus: Michele's signature")} />
       </div>
+      <h1 className="splash-title mt-6 font-display text-4xl sm:text-5xl font-black tracking-[0.16em] uppercase mk-brace-text">MikiLab</h1>
+      <p className="font-mono-data text-[10.5px] sm:text-[11px] uppercase tracking-[0.34em] text-[#f4e3c8]/75 mt-2 text-center">
+        {tri("Il pane di un fornaio lucano", "Das Brot eines lukanischen Bäckers", "Bread from a Lucanian baker")}
+      </p>
     </div>
   );
 }

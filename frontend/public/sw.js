@@ -1,4 +1,4 @@
-const CACHE_NAME = "mikilab-v119"; // V141
+const CACHE_NAME = "mikilab-v122"; // V144
 const API_CACHE = "mikilab-api-v66"; // V141
 const API_CACHE_MAX = 150;
 // GET API cui è consentita la copia offline (network-first). MAI /sitor/*, /live*, POST.

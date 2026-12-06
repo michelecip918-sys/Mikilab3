@@ -21,6 +21,7 @@ KEEP_COLLECTIONS = {
     "rate_limits", "usage_daily", "chat_cache", "password_resets", "recipe_apprentice", "ai_usage",
     # V115: usate ancora dal sito — MAI svuotarle (files = foto delle ricette)
     "files", "favorites", "experiment_votes", "live_pings", "flours",
+    "giornale", "giornale_nascoste",  # V142: il Giornale del Forno, mai da svuotare
 }
 # Ricette extra NON del seed da rimuovere esplicitamente.
 EXTRA_RECIPES_TO_DELETE = ["Colomba Pasquale a Lievito Madre", "Pane ai Cereali"]

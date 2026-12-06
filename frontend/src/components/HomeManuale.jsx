@@ -13,6 +13,7 @@ import PaneInCorso from "@/components/PaneInCorso"; // V136: Dillo a Sitor / il 
 import OggiInBottega from "@/components/OggiInBottega"; // V101
 import TuttoMikiLab from "@/components/TuttoMikiLab"; // V119 → V128: otto stanze
 import NonSoloRicetta from "@/components/NonSoloRicetta"; // V118
+import AccademiaHero from "@/components/AccademiaHero"; // V142
 import { TAPPE, SKILL_KEY as SK } from "@/lib/piano";
 
 const PUB = process.env.PUBLIC_URL;
@@ -41,6 +42,7 @@ export default function HomeManuale({ onNav }) {
 
   return (
     <div data-testid="home-manuale" className="pt-2 space-y-7">
+      <AccademiaHero onNav={onNav} recipes={all} />{/* V142: accademia e radici lucane in cima */}
       <BenvenutoMikiLab onNav={onNav} count={count} />
       <PaneInCorso onNav={onNav} recipes={all} />
       <CominciaDaQui recipes={all} onNav={onNav} onOpenRecipe={openRecipe} />
